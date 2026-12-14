@@ -961,7 +961,13 @@ text-align: left;
 .price-table td {
   padding: 30px 30px;
   border-bottom: 3px solid #30a410;
+  font-family: "Noto Sans JP", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+
   font-size: 14px;
+
 }
 
 /* 左側 */
@@ -1481,7 +1487,7 @@ background-color: #30a410;
   white-space: nowrap;
 }
 
-.number{
+.number p{
   font-optical-sizing: auto;
   font-family: "Grift", system-ui;
   font-weight: 400;
@@ -2200,6 +2206,10 @@ button{
 background-color: #C8360D;
 }
 
+.contact .privacy a{
+  border-bottom: #000 solid 1px;
+}
+
 /*----------------------- 🔶🔶🔶PCプライバシーポリシー🔶🔶🔶 -----------------------*/
 
 
@@ -2407,7 +2417,7 @@ p{
 .orderguide h2,
 .price h2,
 .access h2{
-  font-size: 25px;
+  font-size: 40px;
   margin-top: 100px;
 }
 .privacy h3,
@@ -2540,7 +2550,7 @@ margin: 0 auto;
   top: 0;
   right: 0;
   z-index: 3;
-  width: 300px;
+  width: 200px;
   height: 100%;
   padding: 96px 32px 32px;
   background: #30a410;
@@ -2592,40 +2602,45 @@ margin: 0 auto;
 /* 3本線 */
 .toggle_btn span {
   position: absolute;
-  left: 17px;
+  left: 50%;
 
   width: 36px;
   height: 3px;
 
   border-radius: 2px;
-  background: rgb(232 65 24);
+  background: #C8360D;
 
+  transform: translate(-50%, -50%);
+  transform-origin: center;
   transition: .5s;
 }
 
 /* 線の位置 */
 .toggle_btn span:nth-child(1) {
-  top: 20px;
+  top: calc(50% - 15px);
 }
 
 .toggle_btn span:nth-child(2) {
-  top: 35px;
+  top: 50%;
 }
 
 .toggle_btn span:nth-child(3) {
-  top: 50px;
+  top: calc(50% + 15px);
 }
  
 /* 開いたら、くるっと回って × に */
-#navArea.open .toggle_btn span:nth-child(1) { transform: translateY(15px) rotate(-315deg); }
-#navArea.open .toggle_btn span:nth-child(2) { opacity: 0; }
-#navArea.open .toggle_btn span:nth-child(3) { transform: translateY(-15px) rotate(315deg); }
- 
-@media (max-width: 600px) {
-  #navArea nav { width: 240px; padding: 88px 24px 24px; }
+#navArea.open .toggle_btn span:nth-child(1) {
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(-315deg);
 }
-@media (prefers-reduced-motion: reduce) {
-  #navArea * { transition: none !important; }
+
+#navArea.open .toggle_btn span:nth-child(2) {
+  opacity: 0;
+}
+
+#navArea.open .toggle_btn span:nth-child(3) {
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(315deg);
 }
 
 
@@ -3033,6 +3048,7 @@ flex-direction: column;
 
 .price .pricedetail-midasi{
   margin-top: 60px;
+  align-items: baseline;
 }
 
 .price .pricedetail-inner{
@@ -3125,11 +3141,11 @@ flex-direction: column;
 }
 
 .price .pricedetail-midasi h1{
-  font-size: 25px;
+  font-size: 35px;
 }
 
 .price .pricedetail-midasi h2{
-  font-size: 22px;
+  font-size: 28px;
 }
 
 .price .pricedetail-midasi h3{
@@ -3143,7 +3159,7 @@ flex-direction: column;
 
 
 .price .large{
-  font-size: 28px;
+  font-size: 25px;
 }
 
 
@@ -3226,14 +3242,23 @@ padding-top: 0px;
 }
 
 .orderflow-card{
-  width: 70%;
+  width: 85%;
   margin: 0 auto;
   display: flex;
   gap: 10px;
 }
 
+.orderguide .number{
+ width: 16%;
+ 
+}
+.orderguide .flowtext{
+ width: 40%; 
+
+}
+
 .orderflow-card img{
-  width: 30%;
+  width: 100px;
   height: 20%;
 }
 
@@ -3555,7 +3580,12 @@ padding-top: 0px;
 }
 
 .form-item > label {
-  font-size: 13px;
+  width: 35%;
+  font-size: 15px;
+}
+
+.line p{
+  font-size: 15px;
 }
 
 .contact .btn{
@@ -3585,7 +3615,7 @@ padding-top: 0px;
 /* --------NOTES-------- */
 
 .notes{
-  width: 80%;
+  width: 95%;
   margin-top: 100px;
 }
 
@@ -3596,21 +3626,28 @@ padding-top: 0px;
 
 .notesmidashi{
 gap: 10px;
+width: fit-content;
+margin: 0 auto;
 margin-bottom: 20px;
+align-items: center;
+
 }
 
 .notesmidashi-text{
 gap: 5px;
+flex-direction: column;
 }
 
 
 .notesmidashi-text > h8{
   font-size: 30px;
+  line-height: 35px;
 }
 
 
 .notesmidashi-text > h9{
   font-size: 15px;
+  line-height: 0px;
 }
 
 .notes p{
