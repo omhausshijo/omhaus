@@ -312,13 +312,17 @@ document.addEventListener("DOMContentLoaded", function () {
   method="POST"
   enctype="multipart/form-data"
 >
-<!-- thanks.html がS3に存在する場合はOK。なければ index.html などに変えても可 -->
-  <input type="hidden" name="_next" value="thanks.html">
+
+  <!-- メールの件名 -->
+  <input type="hidden" name="_subject"
+    value="【omhaus】新規お問い合わせ">
+
+  <!-- メールの表示形式 -->
+  <input type="hidden" name="_template" value="table">
 
   <!-- スパム対策 -->
   <input type="text" name="_honey" style="display:none">
-  <input type="hidden" name="_captcha" value="false">
-
+  
   <!-- お名前 -->
   <div class="form-item">
     <label for="name">
