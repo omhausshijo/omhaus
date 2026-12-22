@@ -3688,6 +3688,8 @@ flex-direction: column;
 }
 @media (max-width: 800px) {
   .top .hero .hero-slideshow img {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: auto;
+    height: auto;
+    object-fit: contain;
   }
 }
