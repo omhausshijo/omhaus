@@ -3676,3 +3676,18 @@ flex-direction: column;
 }
 
 
+
+/* Hero shuffle slideshow: desktop and mobile */
+.top .hero .hero-slideshow img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  cursor: crosshair;
+}
+@media (max-width: 800px) {
+  .top .hero .hero-slideshow img {
+    aspect-ratio: 4 / 5;
+  }
+}

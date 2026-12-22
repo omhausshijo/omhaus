@@ -32,7 +32,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <link href="css/reset.css" rel="stylesheet">
-<link href="css/style.css" rel="stylesheet">
+<link href="css/style.css?v=2" rel="stylesheet">
 <!-----------------💜💜💜 jQuery本体 💜💜💜----------------->
 <script src="js/jquery-1.11.2.min.js"></script>
 
@@ -48,7 +48,7 @@
 <script src="js/jquery.inview-master/jquery.inview.min.js"></script>
 
 <!-----------------💜💜💜 Google Map 💜💜💜----------------->
-<script src="http://maps.google.com/maps/api/js?sensor=true"></script>
+<script src="https://maps.google.com/maps/api/js?sensor=true"></script>
 
 <!-----------------💜💜💜 ready関数 💜💜💜----------------->
 <script>
@@ -252,11 +252,8 @@ $(function () {
 
 <!-- ヒーロー -->
 <section class="hero">
-    <div class="herobg">
-        <img src="img/heroimg.png" alt="オムハウス">
-    </div>
-    <div class="herobgsp">
-        <img src="img/heroimgsp.png" alt="オムハウス">
+    <div class="hero-slideshow" role="button" tabindex="0" aria-label="画像スライドショー：停止・再開">
+        <img id="hero-image" src="img/hero/01.jpg" alt="オムハウス">
     </div>
 </section>
 
@@ -516,6 +513,56 @@ $(function () {
 
 
 
+
+
+<!-- Hero shuffle slideshow -->
+<script>
+(() => {
+  const hero = document.querySelector('.hero-slideshow');
+  const image = document.getElementById('hero-image');
+  const frames = Array.from({length: 21}, (_, i) =>
+    `img/hero/${String(i + 1).padStart(2, '0')}.jpg`);
+  const cache = frames.map(src => {
+    const img = new Image();
+    img.src = src;
+    return img;
+  });
+  function shuffle(a) {
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+  }
+  let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let hover = false;
+  let order = [...frames];
+  let index = 0;
+  shuffle(order);
+  hero.addEventListener('pointerenter', e => {
+    if (e.pointerType === 'mouse') hover = true;
+  });
+  hero.addEventListener('pointerleave', () => { hover = false; });
+  function toggle() { paused = !paused; }
+  hero.addEventListener('click', toggle);
+  hero.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault(); toggle();
+    }
+  });
+  setInterval(() => {
+    if (paused || hover || document.hidden) return;
+    if (index >= order.length) {
+      const last = order[order.length - 1];
+      shuffle(order);
+      if (order[0] === last) [order[0], order[1]] = [order[1], order[0]];
+      index = 0;
+    }
+    const src = order[index++];
+    const loaded = cache[frames.indexOf(src)];
+    if (loaded.complete && loaded.naturalWidth > 0) image.src = src;
+  }, 150);
+})();
+</script>
 
 </body>
 
