@@ -253,7 +253,7 @@ $(function () {
 <!-- ヒーロー -->
 <section class="hero">
     <div class="hero-slideshow" role="button" tabindex="0" aria-label="画像スライドショー：停止・再開">
-        <img id="hero-image" src="img/hero/01.jpg" alt="オムハウス">
+        <img id="hero-image" src="img/hero/01.webp" alt="オムハウス">
     </div>
 </section>
 
@@ -521,7 +521,7 @@ $(function () {
   const hero = document.querySelector('.hero-slideshow');
   const image = document.getElementById('hero-image');
   const frames = Array.from({length: 21}, (_, i) =>
-    `img/hero/${String(i + 1).padStart(2, '0')}.jpg`);
+    `img/hero/${String(i + 1).padStart(2, '0')}.webp`);
   const cache = frames.map(src => {
     const img = new Image();
     img.src = src;
